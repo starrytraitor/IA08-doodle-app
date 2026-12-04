@@ -11,7 +11,8 @@ import kotlinx.coroutines.flow.update
 data class DrawingState (
     val selectedColor: Color = Color.Black,
     val currentPath: PathData? = null,
-    val paths: List<PathData> = emptyList()
+    val paths: List<PathData> = emptyList(),
+    val selectedThickness: Float = 10f
     // val currentTool: Tool
     // val currentBrushSize: number??
     // erasing will go through the paths list, and then removes the offsets from each PathData.path
@@ -23,14 +24,15 @@ val allColors = listOf(
     Color.Yellow,
     Color.Green,
     Color.Blue,
-    Color.Magenta
-    // Color.transparent
+    Color.Magenta,
+    Color.Transparent
 )
 
 data class PathData (
     val id: String,
     val color: Color,
-    val path: List<Offset>
+    val path: List<Offset>,
+    val thickness: Float
 )
 
 // actions that the user can take in the app
@@ -40,6 +42,7 @@ sealed interface DrawingAction {
     data object OnPathEnd: DrawingAction
     data class OnSelectColor(val color: Color): DrawingAction
     data object OnClearCanvasClick: DrawingAction
+    data class OnSliderChange(val size: Float): DrawingAction
     // data objects for clicking erase, redo and undo
 }
 
@@ -55,6 +58,7 @@ class DrawingViewModel: ViewModel() {
             DrawingAction.OnPathEnd -> onPathEnd()
             is DrawingAction.OnSelectColor -> onSelectColor(action.color)
             DrawingAction.OnClearCanvasClick -> onClearCanvasClick()
+            is DrawingAction.OnSliderChange -> onSliderChange(action.size)
         }
     }
 
@@ -63,7 +67,8 @@ class DrawingViewModel: ViewModel() {
             currentPath = PathData(
                 id = System.currentTimeMillis().toString(),
                 color = it.selectedColor,
-                path = emptyList()
+                path = emptyList(),
+                thickness = it.selectedThickness
             )
         )}
     }
@@ -96,5 +101,11 @@ class DrawingViewModel: ViewModel() {
             currentPath = null,
             paths = emptyList()
         )}
+    }
+
+    private fun onSliderChange(size: Float) {
+        _state.update { it.copy(
+            selectedThickness = size
+        ) }
     }
 }

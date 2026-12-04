@@ -28,6 +28,7 @@ import androidx.compose.ui.util.fastForEach
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Button
 import androidx.compose.ui.Alignment
+import androidx.core.graphics.toColorInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,9 +43,17 @@ class MainActivity : ComponentActivity() {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(innerPadding),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                            .padding(innerPadding)
                     ) {
+                        Button(
+                            modifier = Modifier,
+                            onClick = {
+                                viewModel.onAction(DrawingAction.OnClearCanvasClick)
+                            }
+                        ) {
+                            Text("Clear Canvas")
+                        }
+
                         DrawingCanvas(
                             paths = state.paths,
                             currentPath = state.currentPath,
@@ -53,41 +62,38 @@ class MainActivity : ComponentActivity() {
                                 .fillMaxWidth()
                                 .weight(1f)
                         )
-                    }
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp)
-                    ) {
-                        allColors.fastForEach { color ->
-                            Box( modifier = Modifier
-                                .size(50.dp)
-                                .clip(CircleShape)
-                                .background(color)
-                                .border(
-                                    width = 2.dp,
-                                    color = if (state.selectedColor == color) {
-                                        Color.White
-                                    } else {
-                                        Color.Transparent
-                                    },
-                                    shape = CircleShape
+                        SizeSlider()
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(8.dp)
+                        ) {
+                            allColors.fastForEach { color ->
+                                Box( modifier = Modifier
+                                    .size(40.dp)
+                                    .padding(1.dp)
+                                    .clip(CircleShape)
+                                    .background(color)
+                                    .border(
+                                        width = 2.dp,
+                                        color = if (state.selectedColor == color) {
+                                            Color.White
+                                        } else {
+                                            Color.Transparent
+                                        },
+                                        shape = CircleShape
+                                    )
+                                    .clickable {
+                                        viewModel.onAction(DrawingAction.OnSelectColor(color))
+                                    }
                                 )
-                                .clickable {
-                                    viewModel.onAction(DrawingAction.OnSelectColor(color))
-                                }
-                            )
+                            }
                         }
                     }
 
-                    Button(
-                        onClick = {
-                            viewModel.onAction(DrawingAction.OnClearCanvasClick)
-                        }
-                    ) {
-                        Text("Clear Canvas")
-                    }
+
                 }
             }
         }
