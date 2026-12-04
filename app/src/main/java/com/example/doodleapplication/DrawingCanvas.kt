@@ -110,14 +110,14 @@ fun SizeSlider(
                     modifier = Modifier
                         .height(20.dp)
                         .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
-                    fontSize = 17.sp)
+                    fontSize = 15.sp)
 
                 Text(
                     text = "${sizeSliderPosition}pt",
                     modifier = Modifier
                         .height(20.dp)
                         .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
-                    fontSize = 17.sp
+                    fontSize = 15.sp
                 )
             }
 
@@ -150,14 +150,14 @@ fun SizeSlider(
                     modifier = Modifier
                         .height(20.dp)
                         .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
-                    fontSize = 17.sp)
+                    fontSize = 15.sp)
 
                 Text(
                     text = "${(opacitySliderPosition * 100).toInt()}%",
                     modifier = Modifier
                         .height(20.dp)
                         .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
-                    fontSize = 17.sp
+                    fontSize = 15.sp
                 )
             }
 

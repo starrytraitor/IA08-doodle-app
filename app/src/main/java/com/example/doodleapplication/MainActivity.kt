@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
                         ) {
                             allColors.fastForEach { color ->
                                 Box( modifier = Modifier
-                                    .size(33.dp)
+                                    .size(30.dp)
                                     .padding(1.dp)
                                     .clip(CircleShape)
                                     .background(color)
