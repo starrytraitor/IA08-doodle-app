@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
@@ -35,7 +36,9 @@ import kotlin.math.roundToInt
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun DrawingCanvas(
@@ -85,13 +88,14 @@ fun DrawingCanvas(
 
 @Composable
 fun SizeSlider(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAction: (DrawingAction) -> Unit
 ) {
     var sliderPosition by remember { mutableFloatStateOf(10f) }
     Row {
         Slider(
             value = sliderPosition,
-            onValueChange = { sliderPosition = it.roundToInt().toFloat() },
+            onValueChange = { sliderPosition = it.roundToInt().toFloat()},
             valueRange = 1f..200f,
             colors = SliderDefaults.colors(
                 thumbColor = MaterialTheme.colorScheme.secondary,
@@ -100,17 +104,21 @@ fun SizeSlider(
                 ),
             modifier = Modifier
                 .padding(20.dp)
-                .width(200.dp)
+                .width(250.dp),
+            onValueChangeFinished = {
+                onAction(DrawingAction.OnSliderChange(sliderPosition))
+            }
         )
-        Column(
-        ) {
-            Text(
-                text = sliderPosition.toString(),
-                modifier = Modifier
-                    .height(20.dp)
-                    .wrapContentHeight(align = Alignment.CenterVertically)
-            )
-        }
+
+        Text(
+            text = sliderPosition.toString(),
+            modifier = Modifier
+                .height(20.dp)
+                .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
+            textAlign = TextAlign.Center,
+            fontSize = 20.sp
+        )
+
     }
 }
 
@@ -147,7 +155,8 @@ private fun DrawScope.drawPath(
         style = Stroke(
             width = thickness,
             cap = StrokeCap.Round,
-            join = StrokeJoin.Round
-        )
+            join = StrokeJoin.Round,
+        ),
+
     )
 }

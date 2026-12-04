@@ -26,8 +26,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Button
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import androidx.core.graphics.toColorInt
 
 class MainActivity : ComponentActivity() {
@@ -63,7 +67,9 @@ class MainActivity : ComponentActivity() {
                                 .weight(1f)
                         )
 
-                        SizeSlider()
+                        SizeSlider(
+                            onAction = viewModel::onAction
+                        )
 
                         Row(
                             modifier = Modifier
