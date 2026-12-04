@@ -6,6 +6,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -72,14 +73,16 @@ fun DrawingCanvas(
             drawPath(
                 path = pathData.path,
                 color = pathData.color,
-                thickness = pathData.thickness
+                thickness = pathData.thickness,
+                opacity = pathData.opacity
             )
         }
         currentPath?.let {
             drawPath(
                 path = it.path,
                 color = it.color,
-                thickness = it.thickness
+                thickness = it.thickness,
+                opacity = it.opacity
             )
         }
     }
@@ -91,41 +94,99 @@ fun SizeSlider(
     modifier: Modifier = Modifier,
     onAction: (DrawingAction) -> Unit
 ) {
-    var sliderPosition by remember { mutableFloatStateOf(10f) }
-    Row {
-        Slider(
-            value = sliderPosition,
-            onValueChange = { sliderPosition = it.roundToInt().toFloat()},
-            valueRange = 1f..200f,
-            colors = SliderDefaults.colors(
-                thumbColor = MaterialTheme.colorScheme.secondary,
-                activeTrackColor = MaterialTheme.colorScheme.secondary,
-                inactiveTrackColor = MaterialTheme.colorScheme.secondaryContainer
-                ),
-            modifier = Modifier
-                .padding(20.dp)
-                .width(250.dp),
-            onValueChangeFinished = {
-                onAction(DrawingAction.OnSliderChange(sliderPosition))
+    var sizeSliderPosition by remember { mutableFloatStateOf(10f) }
+    var opacitySliderPosition by remember { mutableFloatStateOf(1f) }
+    Column(
+        modifier = Modifier
+            .wrapContentHeight(align = Alignment.CenterVertically)
+    ) {
+        Row {
+            Column( modifier = Modifier
+                .width(80.dp)
+                .padding(10.dp)
+            ) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(text = "Size",
+                    modifier = Modifier
+                        .height(20.dp)
+                        .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
+                    fontSize = 17.sp)
+
+                Text(
+                    text = "${sizeSliderPosition}pt",
+                    modifier = Modifier
+                        .height(20.dp)
+                        .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
+                    fontSize = 17.sp
+                )
             }
-        )
 
-        Text(
-            text = sliderPosition.toString(),
-            modifier = Modifier
-                .height(20.dp)
-                .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
-            textAlign = TextAlign.Center,
-            fontSize = 20.sp
-        )
+            Slider(
+                value = sizeSliderPosition,
+                onValueChange = { sizeSliderPosition = it.roundToInt().toFloat()},
+                valueRange = 1f..200f,
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.secondary,
+                    activeTrackColor = MaterialTheme.colorScheme.secondary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.secondaryContainer
+                ),
+                modifier = Modifier
+                    .padding(10.dp)
+                    .width(250.dp),
+                onValueChangeFinished = {
+                    onAction(DrawingAction.OnSizeChange(sizeSliderPosition))
+                }
+            )
 
+        }
+
+        Row {
+            Column( modifier = Modifier
+                .width(80.dp)
+                .padding(10.dp)
+            ) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(text = "Opacity",
+                    modifier = Modifier
+                        .height(20.dp)
+                        .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
+                    fontSize = 17.sp)
+
+                Text(
+                    text = "${(opacitySliderPosition * 100).toInt()}%",
+                    modifier = Modifier
+                        .height(20.dp)
+                        .wrapContentHeight(align = Alignment.CenterVertically, unbounded = true),
+                    fontSize = 17.sp
+                )
+            }
+
+            Slider(
+                value = opacitySliderPosition,
+                onValueChange = { opacitySliderPosition = (((it * 100).roundToInt()).toFloat()/100)},
+                valueRange = 0.05f..1f,
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.secondary,
+                    activeTrackColor = MaterialTheme.colorScheme.secondary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.secondaryContainer
+                ),
+                modifier = Modifier
+                    .padding(10.dp)
+                    .width(250.dp),
+                onValueChangeFinished = {
+                    onAction(DrawingAction.OnOpacityChange(opacitySliderPosition))
+                }
+            )
+        }
     }
+
 }
 
 private fun DrawScope.drawPath(
     path: List<Offset>,
     color: Color,
-    thickness: Float
+    thickness: Float,
+    opacity: Float
 ) {
     val smoothedPath = Path().apply {
         if(path.isNotEmpty()) {
@@ -157,6 +218,6 @@ private fun DrawScope.drawPath(
             cap = StrokeCap.Round,
             join = StrokeJoin.Round,
         ),
-
+        alpha = opacity
     )
 }

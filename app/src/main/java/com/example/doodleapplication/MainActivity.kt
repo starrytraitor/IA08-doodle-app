@@ -50,7 +50,8 @@ class MainActivity : ComponentActivity() {
                             .padding(innerPadding)
                     ) {
                         Button(
-                            modifier = Modifier,
+                            modifier = Modifier
+                                .padding(10.dp),
                             onClick = {
                                 viewModel.onAction(DrawingAction.OnClearCanvasClick)
                             }
@@ -78,14 +79,14 @@ class MainActivity : ComponentActivity() {
                         ) {
                             allColors.fastForEach { color ->
                                 Box( modifier = Modifier
-                                    .size(40.dp)
+                                    .size(33.dp)
                                     .padding(1.dp)
                                     .clip(CircleShape)
                                     .background(color)
                                     .border(
-                                        width = 2.dp,
+                                        width = 3.dp,
                                         color = if (state.selectedColor == color) {
-                                            Color.White
+                                            Color("#CBD1D7".toColorInt())
                                         } else {
                                             Color.Transparent
                                         },
