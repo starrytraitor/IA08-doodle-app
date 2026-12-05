@@ -9,6 +9,10 @@ Running the program:
 - Click the "Run" button 
 <p align="center"><img width="221" height="101" alt="image" src="https://github.com/user-attachments/assets/06ae713f-aa47-4f0e-a802-d0d87e9c2eb6" /></p>
 
+- If a black screen appears after clicking run, power off the phone, and then turn it on again.
+<p align="center"><img width="212" height="120" alt="image" src="https://github.com/user-attachments/assets/86c13979-58b6-4a69-8287-ef0fdab78103" /></p>
+
+
 
 
 References used:
